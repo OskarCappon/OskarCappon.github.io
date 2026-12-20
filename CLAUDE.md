@@ -10,7 +10,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 - Alleen de naam **Oskar Cappon** op de site. Nooit "vzw Par" of "PAR".
 - Schrijf nooit "met en zonder beperking" / "with and without disabilities" / "musicians with disabilities". Spreek altijd over **inclusieve projecten** ("inclusive project", "inclusive music residency").
 - Placeholders `[PHOTOGRAPHER]` en `[photographers]` blijven staan tot Oskar de namen geeft. Verzin geen namen.
-- Foto's van deelnemers (River Studio, Les ami.e.s de la nature) pas online zetten na toestemming. Het bijschrift zegt dat nu.
+- Foto's van deelnemers (River Studio, Les ami.e.s de la nature): toestemming is gegeven (december 2026), ze staan online.
 
 ## Structuur
 ```
@@ -67,6 +67,6 @@ Bijzonder:
 - Hosting: GitHub Pages via Actions.
 
 ## To-do
-1. Ontbrekende inhoud: fotografen (`[PHOTOGRAPHER]`, `[photographers]`), toestemming deelnemers River Studio / Les ami.e.s de la nature.
+1. Ontbrekende inhoud: fotografen (`[PHOTOGRAPHER]`, `[photographers]`).
 2. Eventueel echte audiospelers (SoundCloud/Spotify embed) in de Listen-balk.
 3. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).
