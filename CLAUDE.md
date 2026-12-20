@@ -14,13 +14,13 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 
 ## Structuur
 ```
-build.py                       bouwt _site/ (gedeelde head/header/footer, vorige/volgende, <picture>+AVIF, sitemap)
+build.py                       bouwt _site/ (gedeelde head/header/footer, vorige/volgende, <picture>+srcset, sitemap)
 src/index.html                 homepage-inhoud (accordeon met 4 rijen)
 src/projects/<slug>.html       15 projectpagina's: kopblok (title, pillar, status, lead, - feiten) + inhoud
 src/email.txt                  contactadres, ingevuld via {{email}} (niet hardcoden in de html)
 src/assets/site.css            alle opmaak, met klassen; mobiel eerst, desktop vanaf 900px
 src/assets/site.js             accordeon: één rij open, icoon groeit (via aria-expanded), #hash opent een rij
-src/assets/img/                webversies (jpg + avif, -800 varianten) gemaakt door tools/images.sh
+src/assets/img/                webversies (jpg, -800 varianten) gemaakt door tools/images.sh
 src/icons/*.svg                isometrische lijntekeningen van de rijkoppen
 images/                        originele foto's (niet gepubliceerd)
 design/*.dc.html               bronbestanden uit het Claude design canvas (alleen referentie; convert.py is weg, de html in src/ is de bron)
@@ -62,7 +62,7 @@ Bijzonder:
 ## Gedaan (december 2026)
 - Mobiel: alle inline stijlen naar `src/assets/site.css` met klassen; rasters responsief (navigatie 2x2, kaarten 1/2/3 kolommen, rijkoppen, mengtafel als verticale lijst, YouTube-blok).
 - Gedeelde header/footer via `build.py` (statisch, geen framework).
-- Beelden: AVIF + JPEG, `srcset`/`sizes`, breedte/hoogte, `loading="lazy"` behalve het eerste beeld.
+- Beelden: JPEG met `srcset`/`sizes` (geen AVIF: sips maakt tegel-AVIF die veel browsers niet tonen), breedte/hoogte, `loading="lazy"` behalve het eerste beeld.
 - Meta: favicon (svg), Open Graph, canonical, sitemap.xml en robots.txt (met SITE_URL uit de Pages-workflow), 404-pagina.
 - Hosting: GitHub Pages via Actions.
 

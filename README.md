@@ -22,7 +22,7 @@ Open daarna http://localhost:8000.
 | `src/assets/img/` | webversies van de foto's (gemaakt door `tools/images.sh`) |
 | `src/icons/` | de lijntekeningen in de rijkoppen |
 | `images/` | originele foto's (worden niet online gezet) |
-| `build.py` | bouwt `_site/`: gedeelde header en footer, vorige/volgende, `<picture>` met AVIF, sitemap |
+| `build.py` | bouwt `_site/`: gedeelde header en footer, vorige/volgende, `srcset`, lazy loading, sitemap |
 | `design/` | bronbestanden uit het Claude design canvas (alleen ter referentie) |
 
 ## Een project aanpassen
@@ -50,9 +50,9 @@ lead: Instrumental music for an art installation ...
 ## Een foto toevoegen of vervangen
 
 1. Zet de originele `.jpg` in `images/` met een leesbare naam (`ro-man.jpg`).
-2. Draai `sh tools/images.sh` (macOS). Dat maakt JPEG- en AVIF-versies in `src/assets/img/`.
-3. Gebruik hem als `<img src="assets/img/ro-man.jpg" alt="...">`. `build.py` maakt er zelf een `<picture>` van met AVIF, `srcset`, breedte/hoogte en lazy loading.
-4. Vervang voor RO.MAN, Vibrations en Nektar 7 het grijze vak (`<div class="slot">…`) door zo'n figuur.
+2. Draai `sh tools/images.sh` (macOS). Dat maakt JPEG-versies (groot en 800 px) in `src/assets/img/`.
+3. Gebruik hem als `<img src="assets/img/ro-man.jpg" alt="...">`. `build.py` maakt er zelf een `<picture>` van met `srcset`, breedte/hoogte en lazy loading.
+4. RO.MAN, Vibrations en Nektar 7 hebben nog geen foto: zet zo'n figuur in een `<div class="media">…</div>` boven "About the work".
 
 Beeldverhoudingen: `r-4x5`, `r-4x3`, `r-1x1`, `r-16x9`, `r-21x8`; zonder klasse behoudt de foto zijn eigen verhouding.
 
