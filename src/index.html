@@ -1,0 +1,233 @@
+<!-- Homepage content. The header, footer and <head> come from build.py.
+     Shortcodes (see README.md): email, play, mark, wave:number, icon:name. -->
+
+<section class="hero" id="top" aria-label="Introduction">
+<div class="hero-text">
+{{mark}}
+<div>
+<h1>Musician. Composer. Sound designer.</h1>
+<div class="hero-bottom">
+<p>My artistic practice focuses on live performance, composition and sound design: in my own projects, and in socio-artistic, interdisciplinary and multicultural collaborations.</p>
+<div class="hero-links"><a href="#artist-projects" data-open="artist-projects">See work →</a><a class="strong" href="mailto:{{email}}">Work together →</a></div>
+</div>
+</div>
+</div>
+<div class="hero-photo">
+<figure class="fig"><img src="assets/img/oskar-cappon.jpg" alt="Oskar Cappon behind the drums" class="r-4x5" sizes="(min-width: 900px) 400px, 100vw"><figcaption>Oskar Cappon, live · Photo: [PHOTOGRAPHER]</figcaption></figure>
+</div>
+</section>
+
+<section class="lines listen-bar" aria-label="Listen">
+<div class="listen-head"><h2 class="label">Listen</h2></div>
+<div class="track">
+<a class="play" href="https://soundcloud.com/wodiwo/joko-soko-mp3" target="_blank" rel="noopener" aria-label="Listen to Wodiwo · Joko Soko on SoundCloud">{{play}}</a>
+<div class="track-body">
+<a class="track-title" href="https://soundcloud.com/wodiwo/joko-soko-mp3" target="_blank" rel="noopener">Wodiwo · Joko Soko</a>
+{{wave:1.3}}
+<span class="label label--s">Artist projects · SoundCloud →</span>
+</div>
+</div>
+<div class="track">
+<!-- TODO: replace the artist page with the direct track link for Miyako Bushi -->
+<a class="play" href="https://open.spotify.com/artist/5La6vIh9hQqYn73feCHRfj" target="_blank" rel="noopener" aria-label="Listen to NANOCA · Miyako Bushi on Spotify">{{play}}</a>
+<div class="track-body">
+<a class="track-title" href="https://open.spotify.com/artist/5La6vIh9hQqYn73feCHRfj" target="_blank" rel="noopener">NANOCA · Miyako Bushi</a>
+{{wave:2.1}}
+<span class="label label--s">Artist projects · Spotify →</span>
+</div>
+</div>
+<div class="track">
+<a class="play" href="https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP" target="_blank" rel="noopener" aria-label="Listen to ZLDR · Zwart on Spotify">{{play}}</a>
+<div class="track-body">
+<a class="track-title" href="https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP" target="_blank" rel="noopener">ZLDR · Zwart</a>
+{{wave:3.7}}
+<span class="label label--s">Composition · production and mix · Spotify →</span>
+</div>
+</div>
+</section>
+
+<div id="rows">
+
+<!-- 01 Artist projects -->
+<section class="row">
+<h2 class="row-h"><button type="button" id="artist-projects" class="row-head" data-row="artist-projects" aria-controls="row-artist-projects" aria-expanded="true">
+<span class="row-num">01/</span>
+<span class="row-title">Artist projects</span>
+<span class="row-desc">Bands and solo work: Wodiwo, NANOCA, Nektar 7, Les ami.e.s de la nature.</span>
+<span class="row-icon">{{icon:artist-projects}}</span>
+</button></h2>
+<div class="row-body" id="row-artist-projects">
+<p class="row-intro">My own bands and solo work, on stage and on record. As a musician, composer and performer I build sets and albums with drums, percussion, darbuka, handpan, voice, electronics and looping.</p>
+
+<div class="bar"><span class="label">Ongoing</span><span class="label">2 projects</span></div>
+<div class="lines cards cards--2">
+<article class="card">
+<figure class="fig"><img src="assets/img/wodiwo-live.jpg" alt="Oskar Cappon on drums and Odile Versele at the microphone in beams of stage light" class="r-4x3" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Wodiwo live · Photo: [PHOTOGRAPHER]</figcaption></figure>
+<div class="card-title"><span class="num">01/</span><h3><a href="wodiwo.html">Wodiwo →</a></h3></div>
+<span class="label label--s">Duo · with Odile Versele</span>
+<p>Compositions grow out of improvisation with drums, percussion, handpan, voice, bass, electronics and looping. More than 50 concerts, including De Kreun, Handelsbeurs Ghent, Leffingeleuren and Misty Fields. The debut album is being recorded.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/nanoca-knee-deep-into-darkness.jpg" alt="Album cover of Knee-deep into darkness by NANOCA: an MRI scan of a knee" class="r-4x3" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Album cover · Knee-deep into darkness</figcaption></figure>
+<div class="card-title"><span class="num">02/</span><h3><a href="nanoca.html">NANOCA →</a></h3></div>
+<span class="label label--s">Solo · electronic albums · since 2020</span>
+<p>Atmospheric electronic compositions with which I build a world of my own. Two albums out on Spotify, including Knee-deep into darkness.</p>
+</article>
+</div>
+
+<div class="bar"><span class="label">Upcoming</span><span class="label">2 projects</span></div>
+<div class="lines cards cards--2">
+<article class="card card--upcoming">
+<span class="when">2027</span>
+<h3><a href="les-amies-de-la-nature.html">Les ami.e.s de la nature →</a></h3>
+<span class="label label--s">Band · born in River Studio</span>
+<p>The band that formed on board the Urban Boat. After concerts at Au Bord de l’Eau and in.out.sider festival, we record an album in 2027.</p>
+</article>
+<article class="card card--upcoming">
+<span class="when">Summer 2027</span>
+<h3><a href="nektar-7.html">Nektar 7 →</a></h3>
+<span class="label label--s">Band · first live shows</span>
+<p>An electronic, danceable and hypnotic French-language band with Julien Jacquemain and Jules Polfliet. I co-compose and play percussion.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 02 Composition & sound design -->
+<section class="row">
+<h2 class="row-h"><button type="button" id="composition" class="row-head" data-row="composition" aria-controls="row-composition" aria-expanded="false">
+<span class="row-num">02/</span>
+<span class="row-title">Composition &amp; sound design</span>
+<span class="row-desc">For theatre, film and art installations.</span>
+<span class="row-icon">{{icon:composition}}</span>
+</button></h2>
+<div class="row-body" id="row-composition" hidden>
+<p class="row-intro">Music that strengthens the maker’s work. For theatre, film and installations I compose, record, design sound and mix, until it strengthens the visual aspect.</p>
+
+<div class="bar"><span class="label">Past</span><span class="label">5 projects</span></div>
+<div class="lines cards cards--3">
+<article class="card">
+<figure class="fig"><img src="assets/img/niemandsland.jpg" alt="Still from Niemandsland" class="r-4x3" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"><figcaption>Still · Niemandsland</figcaption></figure>
+<div class="card-title"><span class="num">01/</span><h3><a href="niemandsland.html">Niemandsland →</a></h3></div>
+<span class="label label--s">Audiovisual work · Hanne Bogaert</span>
+<p>Recordings, sound design and final mix, and the translation of the work into an art installation.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/angststeen.jpg" alt="Still from Angststeen" class="r-4x3" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"><figcaption>Still · Angststeen</figcaption></figure>
+<div class="card-title"><span class="num">02/</span><h3><a href="angststeen.html">Angststeen →</a></h3></div>
+<span class="label label--s">Film · 48 Hour Film Project Eindhoven</span>
+<p>Original soundtrack, written for the images of Michiel Merlevede and Merel Matthys. Award for Best Sound.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/met-ons-komt-alles-goed.jpg" alt="Still from Met ons komt alles goed" class="r-4x3" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"><figcaption>Still · Met ons komt alles goed</figcaption></figure>
+<div class="card-title"><span class="num">03/</span><h3><a href="met-ons-komt-alles-goed.html">Met ons komt alles goed →</a></h3></div>
+<span class="label label--s">Film · Hanne Bogaert</span>
+<p>Sound design in post-production: a train ride for the ears, built from my own recordings, in which calm, tension and grief slowly build.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/fonkel.jpg" alt="Image from Fonkel" class="r-4x3" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"><figcaption>Image · Fonkel</figcaption></figure>
+<div class="card-title"><span class="num">04/</span><h3><a href="fonkel.html">Fonkel →</a></h3></div>
+<span class="label label--s">Art installation · Fauve Villez · Durf 2030</span>
+<p>Instrumental music, made with Jules Polfliet.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/ruis-still.jpg" alt="Still from RUIS: a man with headphones in an attic full of equipment" class="r-4x3" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"><figcaption>Still · RUIS</figcaption></figure>
+<div class="card-title"><span class="num">05/</span><h3><a href="ruis.html">RUIS →</a></h3></div>
+<span class="label label--s">48-hour film · with Odile Versele</span>
+<p>Music for a film made in 48 hours, together with Odile Versele. Directed by Bert Kamoen and Laïs Van Gestel.</p>
+</article>
+<div class="filler filler--2" aria-hidden="true"></div>
+</div>
+
+<div class="bar"><span class="label">Ongoing</span><span class="label">1 project</span></div>
+<article class="feature">
+<div><figure class="fig"><img src="assets/img/zldr.jpg" alt="Two members of ZLDR lying in an empty pool with blue tiles" class="r-4x3 pos-40" sizes="(min-width: 600px) 33vw, 100vw"><figcaption>Photo: [PHOTOGRAPHER] · ZLDR</figcaption></figure></div>
+<div class="feature-text">
+<div class="card-title"><span class="num">01/</span><h3><a href="zldr.html">ZLDR →</a></h3></div>
+<span class="label label--s">Hip-hop collective · producer and mixing engineer</span>
+<p>Instrumental productions and arrangements, including Zwart, Tot het bot and Andere bocht. Also live and studio sound.</p>
+</div>
+</article>
+
+<div class="bar"><span class="label">Upcoming</span><span class="label">1 project</span></div>
+<div class="lines cards">
+<article class="card card--upcoming">
+<span class="when">March 2027</span>
+<h3><a href="ro-man.html">RO.MAN →</a></h3>
+<span class="label label--s">Theatre · directed by Ade Bormans</span>
+<p>A theatre piece about soft, vulnerable friendship between men. With Odile Versele I compose and play the music, in dialogue with the actors.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 03 Socio-artistic -->
+<section class="row">
+<h2 class="row-h"><button type="button" id="socio-artistic" class="row-head" data-row="socio-artistic" aria-controls="row-socio-artistic" aria-expanded="false">
+<span class="row-num">03/</span>
+<span class="row-title">Socio-artistic</span>
+<span class="row-desc">Inclusive music projects with diverse groups and other disciplines.</span>
+<span class="row-icon">{{icon:socio-artistic}}</span>
+</button></h2>
+<div class="row-body" id="row-socio-artistic" hidden>
+<p class="row-intro">Collaborations centred on music, experiment and inclusion, with diverse groups and other art disciplines.</p>
+
+<div class="bar"><span class="label">Past</span><span class="label">2 projects</span></div>
+<div class="lines cards cards--2">
+<article class="card">
+<!-- Participants' photo: only publish after their consent. -->
+<figure class="fig"><img src="assets/img/river-studio-on-board.jpg" alt="Les ami.e.s de la nature making music together aboard the Urban Boat: guitar, drums, keys and effects pedals" class="r-4x3 pos-55" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Making music on board · participants’ consent needed</figcaption></figure>
+<div class="card-title"><span class="num">01/</span><h3><a href="river-studio.html">River Studio →</a></h3></div>
+<span class="label label--s">Residency · Wit.h · Urban Boat · 2026</span>
+<p>An inclusive music residency on board the Urban Boat. Improvisation, composition, field recordings and sound design became the band Les ami.e.s de la nature.</p>
+</article>
+<article class="card">
+<figure class="fig"><img src="assets/img/koorunie.jpg" alt="KoorUnie in costume and cardboard hats on stage" class="r-4x3" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Photo: [PHOTOGRAPHER] · KoorUnie</figcaption></figure>
+<div class="card-title"><span class="num">02/</span><h3><a href="koorunie.html">KoorUnie →</a></h3></div>
+<span class="label label--s">Experimental music theatre</span>
+<p>Drums and percussion in a Dadaist choir where singers and inexperienced noisemakers explore sound, noise, silence and beats together.</p>
+</article>
+</div>
+
+<div class="bar"><span class="label">Ongoing</span><span class="label">1 project</span></div>
+<article class="feature">
+<div><figure class="fig"><img src="assets/img/giorgi-jigania.jpg" alt="Dancer Giorgi Jigania in costume at Free Open Air 9030" class="r-4x3" sizes="(min-width: 600px) 33vw, 100vw"><figcaption>Photo: [PHOTOGRAPHER]</figcaption></figure></div>
+<div class="feature-text">
+<div class="card-title"><span class="num">01/</span><h3><a href="wodiwo-giorgi-jigania.html">Wodiwo + Giorgi Jigania →</a></h3></div>
+<span class="label label--s">Music and dance · Klub9030 · 2026</span>
+<p>Giorgi spontaneously started dancing at a Wodiwo concert. Together we explore how music and dance shape each other. New compositions for a participatory dance performance, premiered at Free Open Air 9030.</p>
+</div>
+</article>
+
+<div class="bar"><span class="label">Upcoming</span><span class="label">1 project</span></div>
+<div class="lines cards">
+<article class="card card--upcoming">
+<span class="when">2027</span>
+<h3><a href="vibrations.html">Vibrations →</a></h3>
+<span class="label label--s">Wit.h · 20 days a year</span>
+<p>An inclusive project in which classically trained musicians and creative producers make a performance together. I play as a musician.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 04 Contact -->
+<section class="row">
+<h2 class="row-h"><button type="button" id="contact" class="row-head" data-row="contact" aria-controls="row-contact" aria-expanded="false">
+<span class="row-num">04/</span>
+<span class="row-title">Contact</span>
+<span class="row-desc">Want to make something together?</span>
+<span class="row-icon">{{icon:contact}}</span>
+</button></h2>
+<div class="row-body" id="row-contact" hidden>
+<div class="contact">
+<div class="contact-text"><p>Want to make something together?</p>
+<span>A performance, film, installation or a project with a group: tell me what you are working on.</span></div>
+<div class="contact-links"><a class="mail" href="mailto:{{email}}">{{email}}</a>
+<a class="label" href="https://www.instagram.com/wodiwo_music/" target="_blank" rel="noopener">Wodiwo on Instagram</a>
+<a class="label" href="https://vi.be/platform/wodiwo" target="_blank" rel="noopener">Wodiwo on VI.BE</a></div>
+</div>
+</div>
+</section>
+
+</div>
