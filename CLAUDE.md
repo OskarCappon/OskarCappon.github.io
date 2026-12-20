@@ -31,7 +31,7 @@ Volgorde van projecten (en vorige/volgende) staat in `PILLARS` in build.py.
 ## Homepage (index.html)
 Bovenaan: naam, navigatie, hero "Musician. Composer. Sound designer.", portret, en een **Listen**-balk met 3 tracks (links naar SoundCloud/Spotify, geen speler):
 - Wodiwo · Joko Soko → https://soundcloud.com/wodiwo/joko-soko-mp3
-- NANOCA · Miyako Bushi → nu de NANOCA-artiestenpagina; **directe tracklink ontbreekt nog**
+- NANOCA · Miyako Bushi → https://open.spotify.com/track/6iQam6PWatmpSbmg7fbT22
 - ZLDR · Zwart → https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP
 
 Rijen (één tegelijk open, standaard 01 open; `index.html#composition` opent rij 02):
@@ -51,7 +51,7 @@ Bijzonder:
 - `nanoca.html`: albumhoes Knee-deep into darkness + Spotify-links (album en artiest).
 - `angststeen.html`: YouTube-link 48H Film Project.
 - `ruis.html`: still + affiche.
-- Grijze vakken (`data-picture-slot`): RO.MAN, Vibrations, Nektar 7 hebben nog geen beeld.
+- RO.MAN, Vibrations en Nektar 7 hebben bewust geen beeld (grijze vakken verwijderd, december 2026). Een foto toevoegen: zie README.
 
 ## Ontwerp
 - Font: Inter Tight (Google Fonts), 400/500/800.
@@ -67,6 +67,6 @@ Bijzonder:
 - Hosting: GitHub Pages via Actions.
 
 ## To-do
-1. Ontbrekende inhoud: NANOCA-tracklink Miyako Bushi (TODO in src/index.html), beelden RO.MAN / Vibrations / Nektar 7 (`.slot`), fotografen (`[PHOTOGRAPHER]`, `[photographers]`), toestemming deelnemers River Studio / Les ami.e.s de la nature.
+1. Ontbrekende inhoud: fotografen (`[PHOTOGRAPHER]`, `[photographers]`), toestemming deelnemers River Studio / Les ami.e.s de la nature.
 2. Eventueel echte audiospelers (SoundCloud/Spotify embed) in de Listen-balk.
 3. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).
