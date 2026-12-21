@@ -54,14 +54,34 @@
 
 // Listen bar: the play button opens a "Now playing" row with the embedded player.
 // Clicking the same button again closes it.
+// SoundCloud starts by itself (auto_play=true). Spotify's plain embed never autoplays,
+// so Spotify tracks use Spotify's iFrame API and call play() once the player is ready.
 (function () {
   var box = document.getElementById('now-playing');
   if (!box) return;
   var frame = box.querySelector('.np-frame');
   var title = box.querySelector('.np-title');
   var buttons = document.querySelectorAll('.play[data-embed]');
+  var spotifyApi = null;      // the IFrameAPI object once loaded
+  var spotifyWaiting = [];    // callbacks waiting for the API
+  var controller = null;      // current Spotify controller
+
+  function withSpotify(cb) {
+    if (spotifyApi) return cb(spotifyApi);
+    spotifyWaiting.push(cb);
+    if (spotifyWaiting.length > 1) return;
+    window.onSpotifyIframeApiReady = function (api) {
+      spotifyApi = api;
+      spotifyWaiting.splice(0).forEach(function (f) { f(api); });
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
 
   function stop() {
+    if (controller) { try { controller.destroy(); } catch (e) {} controller = null; }
     frame.innerHTML = '';
     box.hidden = true;
     buttons.forEach(function (b) {
@@ -70,23 +90,48 @@
     });
   }
 
+  function plainIframe(b) {
+    var iframe = document.createElement('iframe');
+    iframe.src = b.dataset.embed;
+    iframe.height = b.dataset.height;
+    iframe.className = 'embed';
+    iframe.title = b.dataset.title;
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.appendChild(iframe);
+  }
+
+  function spotifyPlayer(b, m) {
+    var host = document.createElement('div');
+    frame.appendChild(host);
+    var mine = b;
+    withSpotify(function (api) {
+      // The visitor may have closed it or picked another track meanwhile.
+      if (mine.getAttribute('aria-pressed') !== 'true' || !host.isConnected) return;
+      api.createController(host, { uri: 'spotify:' + m[1] + ':' + m[2], width: '100%', height: b.dataset.height }, function (c) {
+        controller = c;
+        var started = false;
+        c.addListener('ready', function () {
+          if (started) return;
+          started = true;
+          c.play();
+        });
+        var el = frame.querySelector('iframe');
+        if (el) { el.classList.add('embed', 'embed--spotify'); el.title = b.dataset.title; }
+      });
+    });
+  }
+
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') === 'true';
       stop();
       if (on) return;
-      var spotify = b.dataset.embed.indexOf('spotify.com') !== -1;
-      var iframe = document.createElement('iframe');
-      iframe.src = b.dataset.embed;
-      iframe.height = b.dataset.height;
-      iframe.className = 'embed' + (spotify ? ' embed--spotify' : '');
-      iframe.title = b.dataset.title;
-      iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-      frame.appendChild(iframe);
       title.textContent = b.dataset.title;
       box.hidden = false;
       b.setAttribute('aria-pressed', 'true');
       b.closest('.track').classList.add('is-playing');
+      var m = b.dataset.embed.match(/open\.spotify\.com\/embed\/(track|album|artist|playlist|episode)\/([A-Za-z0-9]+)/);
+      if (m) spotifyPlayer(b, m); else plainIframe(b);
     });
   });
 })();
