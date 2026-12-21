@@ -36,6 +36,19 @@ def read_email():
 
 EMAIL = read_email()
 
+
+def asset_version():
+    # Changes whenever site.css or site.js changes, so browsers never keep an old copy.
+    import hashlib
+    h = hashlib.sha1()
+    for name in ('site.css', 'site.js'):
+        with open(os.path.join(SRC, 'assets', name), 'rb') as f:
+            h.update(f.read())
+    return h.hexdigest()[:10]
+
+
+ASSET_VERSION = asset_version()
+
 # The three pillars, in homepage order. The project order here is also the previous/next order.
 PILLARS = {
     'artist-projects': {'num': '01', 'name': 'Artist projects',
@@ -85,7 +98,7 @@ def layout(*, title, description, body, path, nav, og_image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={ASSET_VERSION}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +116,7 @@ def layout(*, title, description, body, path, nav, og_image=None):
 <span class="label">Photos: [photographers]</span>
 </footer>
 </div></div>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v={ASSET_VERSION}" defer></script>
 </body>
 </html>
 '''
