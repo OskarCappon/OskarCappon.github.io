@@ -8,7 +8,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 - De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
 - Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
 - Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
-- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–25 (21 december 2026). Volgende opdracht begint bij wijziging 26.
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–26 (21 december 2026). Volgende opdracht begint bij wijziging 27.
 
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.

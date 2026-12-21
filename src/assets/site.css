@@ -379,6 +379,10 @@ a:hover .play--solid { background: var(--red); border-color: var(--red); color: 
 .h-names a { text-decoration: underline; text-underline-offset: 4px; }
 .h-names .sep { display: inline-block; color: var(--blue); margin: 0 6px; vertical-align: 0; }
 .h-names .star { width: 14px; height: 14px; display: inline-block; }
+.pc-year { font-size: 11px; }
+.h-row .label--s { font-size: 11px; }
+.h-source { font-size: 15px; }
+.h-source a { color: var(--ink); }
 .h-year { color: var(--blue); font-size: 14px; margin-left: 6px; }
 @media (min-width: 900px) {
   .honours .h-side { grid-column: span 3; }
