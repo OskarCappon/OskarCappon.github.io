@@ -1,12 +1,14 @@
 # Oskar Cappon — portfolio website
 
+> **Vaste regel:** Het enige e-mailadres van Oskar is oskar.cappon@hotmail.com. Gebruik nooit een ander adres, ook niet als placeholder. (Het staat in `src/email.txt`; alle pagina's halen het daar via `{{email}}`.)
+
 Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, België). Gebouwd met `build.py` (alleen Python 3, geen packages) en gepubliceerd op GitHub Pages via `.github/workflows/pages.yml`. Zie README.md voor het dagelijkse werk.
 
 ## Afspraak: deze repo is de echte versie (sinds 21 december 2026)
 - De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
 - Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
 - Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
-- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–14 (21 december 2026).
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–24 (21 december 2026). Volgende opdracht begint bij wijziging 25.
 
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.
@@ -46,16 +48,18 @@ Rijen (één tegelijk open, standaard 01 open; `index.html#composition` opent ri
 | 01 | Artist projects | `artist-projects` | – | Wodiwo, NANOCA | Les ami.e.s de la nature, Nektar 7 |
 | 02 | Composition & sound design | `composition` | Niemandsland, Angststeen, Met ons komt alles goed, Fonkel, RUIS | ZLDR | RO.MAN |
 | 03 | Socio-artistic | `socio-artistic` | River Studio, KoorUnie | Wodiwo + Giorgi Jigania | Vibrations |
-| 04 | Contact | `contact` | portret oskar-contact.jpg, e-mail oskar.cappon@hotmail.com, Instagram, VI.BE | | |
+| 04 | Contact | `contact` | tekst links (7/12), grote briefillustratie rechts op #F4F5FB (5/12); e-mail oskar.cappon@hotmail.com, Instagram, VI.BE | | |
 Geopende rij: negatieve kop (zwart, witte tekst, grotere letters, geïnverteerd icoon), scrolt naar boven bij openen. Upcoming-balken en -data blauw. Lege categorieën tonen geen kop. Werkwijze/Approach is bewust geschrapt.
 
 ## Projectpagina's
 Elk: label (pijler + Past/Ongoing/Upcoming), grote titel, kernzin, rij met Form/My role/With, beeld, About the work, vorige/volgende binnen de pijler.
 Bijzonder:
-- `wodiwo.html`: **mengtafel** (5 kanalen; hover = rood + fader omhoog). CH 01–03 springen naar de spelers op de pagina (#play-live, #play-session, #play-soundcloud), VI.BE en Instagram extern. Linktree: https://linktr.ee/wodiwo
-- `zldr.html`: Spotify-embeds Zwart, Tot het bot, Andere bocht.
+- `wodiwo.html`: volgorde kop → feiten → foto → About → Highlights → Watch & listen (mengtafel + spelers) → duofoto. **Mengtafel** (5 kanalen; hover = rood + fader omhoog). CH 01–03 springen naar de spelers op de pagina (#play-live, #play-session, #play-soundcloud), VI.BE en Instagram extern. Linktree: https://linktr.ee/wodiwo
+- `zldr.html`: Spotify-embeds Zwart, Tot het bot, Andere bocht. Oskar is producer en live-geluidstechnicus; nooit vermelden dat hij de tracks mixte.
 - `nanoca.html`: albumhoes + Spotify-embeds (album en artiest).
-- `angststeen.html`: YouTube-embed (youtube-nocookie) + link.
+- `angststeen.html`: YouTube-embed (youtube-nocookie) + link, blok Awards (48HFP Eindhoven 2024).
+- `ruis.html`: blok Awards (48HFP Brussels 2026).
+- Blokken Highlights/Awards: rustige stijl (wijziging 24), shortcode `{{star}}` voor het blauwe sterretje.
 - `ruis.html`: still + affiche.
 - RO.MAN, Vibrations en Nektar 7 hebben bewust geen beeld (grijze vakken verwijderd, december 2026). Een foto toevoegen: zie README.
 

@@ -326,19 +326,22 @@ a:hover .play--solid { background: var(--red); border-color: var(--red); color: 
   .row-body .card p, .row-body .feature-text p { font-size: 15px; line-height: 1.6; }
 }
 
-/* 8: contact row with a portrait: 4/12 photo, 8/12 text, line between */
-.contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; align-items: stretch; }
-.contact-photo { padding: 24px var(--pad); }
-.contact-photo .fig { max-width: 360px; }
-.contact-photo figcaption { font-weight: 400; font-size: 14px; text-transform: none; letter-spacing: 0; }
-.contact-main { border-top: 1px solid var(--ink); padding: 32px var(--pad) 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-.pos-35 { object-position: 50% 35%; }
+/* 16: contact row: text left (7/12), large letter drawing right (5/12) on light blue */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; align-items: stretch; }
+.contact-main { padding: 40px var(--pad) 44px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.contact-big { font-size: clamp(40px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.03em; }
+.contact-intro { font-size: 16px; max-width: 460px; }
+.contact-mail { font-size: 22px; color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.contact-small { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.contact-small a { text-decoration: none; }
+.contact-art { background: #F4F5FB; border-top: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; padding: 32px var(--pad); }
+.contact-art-inner { width: 100%; max-width: 340px; transform: rotate(4deg); }
+.contact-art-inner svg { display: block; width: 100%; height: auto; }
 @media (min-width: 900px) {
-  .contact { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .contact-photo { padding: 56px 40px 64px; }
-  .contact-photo .fig { max-width: none; }
-  .contact-main { border-top: 0; border-left: 1px solid var(--ink); padding: 56px 40px 64px; }
-  .contact-main .contact-links { align-items: flex-start; }
+  .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .contact-main { padding: 64px 40px; }
+  .contact-mail { font-size: 26px; }
+  .contact-art { border-top: 0; border-left: 1px solid var(--ink); padding: 48px 40px; }
 }
 
 /* 11: inline player under the Listen bar */
@@ -359,3 +362,28 @@ a:hover .play--solid { background: var(--red); border-color: var(--red); color: 
 @media (min-width: 600px) { .players--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .players--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .players .wide { grid-column: 1 / -1; }
+
+/* 24: calm Highlights / Awards blocks: label left (3/12), content right (9/12) */
+.honours .h-side { display: flex; flex-direction: column; gap: 6px; }
+.h-sub, .h-blue { color: var(--blue); }
+.h-sub { font-size: 14px; line-height: 1.4; }
+.h-main { display: flex; flex-direction: column; gap: 0; max-width: 900px; }
+.prize-cards { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 600px) { .prize-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prize-cards li { background: var(--paper); border: 1px solid var(--blue); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.pc-year { color: var(--blue); }
+.pc-title { font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; color: var(--blue); }
+.pc-text { font-size: 14px; line-height: 1.4; }
+.h-row { border-top: 1px solid var(--ink); padding: 12px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+.h-names { font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.h-names a { text-decoration: underline; text-underline-offset: 4px; }
+.h-names .sep { display: inline-block; color: var(--blue); margin: 0 6px; vertical-align: 0; }
+.h-names .star { width: 14px; height: 14px; display: inline-block; }
+.h-year { color: var(--blue); font-size: 14px; margin-left: 6px; }
+@media (min-width: 900px) {
+  .honours .h-side { grid-column: span 3; }
+  .honours .h-main { grid-column: span 9; }
+}
+/* Section head row (Wodiwo: Watch & listen) */
+.section-head { border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px var(--pad) 0; }
+.media--flush { border-top: 0; }
