@@ -8,7 +8,7 @@
 <h1>Musician. Composer. Sound designer.</h1>
 <div class="hero-bottom">
 <p>My artistic practice focuses on live performance, composition and sound design: in my own projects, and in socio-artistic, interdisciplinary and multicultural collaborations.</p>
-<div class="hero-links"><a href="#artist-projects" data-open="artist-projects">See work →</a><a class="strong" href="mailto:{{email}}">Work together →</a></div>
+<div class="hero-links"><a class="strong" href="#contact" data-open="contact">Work together →</a></div>
 </div>
 </div>
 </div>
@@ -20,7 +20,7 @@
 <section class="lines listen-bar" aria-label="Listen">
 <div class="listen-head"><h2 class="label">Listen</h2></div>
 <div class="track">
-<a class="play" href="https://soundcloud.com/wodiwo/joko-soko-mp3" target="_blank" rel="noopener" aria-label="Listen to Wodiwo · Joko Soko on SoundCloud">{{play}}</a>
+<button type="button" class="play" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/wodiwo/joko-soko-mp3&amp;color=%231F2A9C&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;visual=false" data-height="120" data-title="Wodiwo · Joko Soko" aria-pressed="false" aria-controls="now-playing" aria-label="Play Wodiwo · Joko Soko here">{{play}}{{pause}}</button>
 <div class="track-body">
 <a class="track-title" href="https://soundcloud.com/wodiwo/joko-soko-mp3" target="_blank" rel="noopener">Wodiwo · Joko Soko</a>
 {{wave:1.3}}
@@ -28,7 +28,7 @@
 </div>
 </div>
 <div class="track">
-<a class="play" href="https://open.spotify.com/track/6iQam6PWatmpSbmg7fbT22" target="_blank" rel="noopener" aria-label="Listen to NANOCA · Miyako Bushi on Spotify">{{play}}</a>
+<button type="button" class="play" data-embed="https://open.spotify.com/embed/track/6iQam6PWatmpSbmg7fbT22" data-height="152" data-title="NANOCA · Miyako Bushi" aria-pressed="false" aria-controls="now-playing" aria-label="Play NANOCA · Miyako Bushi here">{{play}}{{pause}}</button>
 <div class="track-body">
 <a class="track-title" href="https://open.spotify.com/track/6iQam6PWatmpSbmg7fbT22" target="_blank" rel="noopener">NANOCA · Miyako Bushi</a>
 {{wave:2.1}}
@@ -36,13 +36,17 @@
 </div>
 </div>
 <div class="track">
-<a class="play" href="https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP" target="_blank" rel="noopener" aria-label="Listen to ZLDR · Zwart on Spotify">{{play}}</a>
+<button type="button" class="play" data-embed="https://open.spotify.com/embed/track/3KGvvlV79Vh9dj8QiX2pCP" data-height="152" data-title="ZLDR · Zwart" aria-pressed="false" aria-controls="now-playing" aria-label="Play ZLDR · Zwart here">{{play}}{{pause}}</button>
 <div class="track-body">
 <a class="track-title" href="https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP" target="_blank" rel="noopener">ZLDR · Zwart</a>
 {{wave:3.7}}
 <span class="label label--s">Composition · production and mix · Spotify →</span>
 </div>
 </div>
+</section>
+<section class="now-playing" id="now-playing" aria-label="Now playing" hidden>
+<div class="np-head"><span class="label">Now playing</span><span class="label np-title"></span></div>
+<div class="np-frame"></div>
 </section>
 
 <div id="rows">
@@ -74,7 +78,7 @@
 </article>
 </div>
 
-<div class="bar"><span class="label">Upcoming</span><span class="label">2 projects</span></div>
+<div class="bar bar--upcoming"><span class="label">Upcoming</span><span class="label">2 projects</span></div>
 <div class="lines cards cards--2">
 <article class="card card--upcoming">
 <span class="when">2027</span>
@@ -148,7 +152,7 @@
 </div>
 </article>
 
-<div class="bar"><span class="label">Upcoming</span><span class="label">1 project</span></div>
+<div class="bar bar--upcoming"><span class="label">Upcoming</span><span class="label">1 project</span></div>
 <div class="lines cards">
 <article class="card card--upcoming">
 <span class="when">March 2027</span>
@@ -174,7 +178,7 @@
 <div class="bar"><span class="label">Past</span><span class="label">2 projects</span></div>
 <div class="lines cards cards--2">
 <article class="card">
-<figure class="fig"><img src="assets/img/river-studio-on-board.jpg" alt="Les ami.e.s de la nature making music together aboard the Urban Boat: guitar, drums, keys and effects pedals" class="r-4x3 pos-55" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Making music on board</figcaption></figure>
+<figure class="fig"><img src="assets/img/river-studio-live-outdoor.jpg" alt="Les ami.e.s de la nature playing live outdoors: keys, vocals, drums and guitar" class="r-4x3" sizes="(min-width: 600px) 50vw, 100vw"><figcaption>Les ami.e.s de la nature live</figcaption></figure>
 <div class="card-title"><span class="num">01/</span><h3><a href="river-studio.html">River Studio →</a></h3></div>
 <span class="label label--s">Residency · Wit.h · Urban Boat · 2026</span>
 <p>An inclusive music residency on board the Urban Boat. Improvisation, composition, field recordings and sound design became the band Les ami.e.s de la nature.</p>
@@ -197,7 +201,7 @@
 </div>
 </article>
 
-<div class="bar"><span class="label">Upcoming</span><span class="label">1 project</span></div>
+<div class="bar bar--upcoming"><span class="label">Upcoming</span><span class="label">1 project</span></div>
 <div class="lines cards">
 <article class="card card--upcoming">
 <span class="when">2027</span>
@@ -219,11 +223,14 @@
 </button></h2>
 <div class="row-body" id="row-contact" hidden>
 <div class="contact">
+<div class="contact-photo"><figure class="fig"><img src="assets/img/oskar-contact.jpg" alt="Oskar Cappon smiling" class="r-4x5 pos-35" sizes="(min-width: 900px) 30vw, 100vw"><figcaption>Oskar Cappon · Photo: [PHOTOGRAPHER]</figcaption></figure></div>
+<div class="contact-main">
 <div class="contact-text"><p>Want to make something together?</p>
 <span>A performance, film, installation or a project with a group: tell me what you are working on.</span></div>
 <div class="contact-links"><a class="mail" href="mailto:{{email}}">{{email}}</a>
 <a class="label" href="https://www.instagram.com/wodiwo_music/" target="_blank" rel="noopener">Wodiwo on Instagram</a>
 <a class="label" href="https://vi.be/platform/wodiwo" target="_blank" rel="noopener">Wodiwo on VI.BE</a></div>
+</div>
 </div>
 </div>
 </section>

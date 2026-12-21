@@ -46,8 +46,9 @@ PILLARS = {
                        'projects': ['river-studio', 'wodiwo-giorgi-jigania', 'koorunie', 'vibrations']},
 }
 
-PLAY = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M5 2 L16 9 L5 16 Z"/></svg>'
-MARK = ('<svg class="hero-mark" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g stroke="#111111" stroke-width="16">'
+PLAY = '<svg class="i-play" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M5 2 L16 9 L5 16 Z"/></svg>'
+PAUSE = '<svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 2 H8 V16 H4 Z M10 2 H14 V16 H10 Z"/></svg>'
+MARK = ('<svg class="hero-mark" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="16">'
         '<line x1="70" y1="0" x2="70" y2="140"/><line x1="0" y1="70" x2="140" y2="70"/>'
         '<line x1="20" y1="20" x2="120" y2="120"/><line x1="120" y1="20" x2="20" y2="120"/></g></svg>')
 
@@ -111,7 +112,8 @@ def layout(*, title, description, body, path, nav, og_image=None):
 def home_nav(prefix=''):
     data = '' if prefix else ' data-open="{0}"'
     links = ''.join(f'<a href="{prefix}#{slug}"{data.format(slug)}>{e(p["name"])}</a>' for slug, p in PILLARS.items())
-    return f'<nav class="site-nav site-nav--main" aria-label="Main">{links}<a class="strong" href="mailto:{{{{email}}}}">Work together</a></nav>'
+    contact = data.format('contact')
+    return f'<nav class="site-nav site-nav--main" aria-label="Main">{links}<a class="strong" href="{prefix}#contact"{contact}>Work together</a></nav>'
 
 
 def back_nav(pillar):
@@ -187,7 +189,7 @@ def wave(seed):
 
 
 def shortcodes(text):
-    text = text.replace('{{play}}', PLAY).replace('{{mark}}', MARK).replace('{{email}}', e(EMAIL))
+    text = text.replace('{{play}}', PLAY).replace('{{pause}}', PAUSE).replace('{{mark}}', MARK).replace('{{email}}', e(EMAIL))
     text = re.sub(r'\{\{wave:([\d.]+)\}\}', lambda m: wave(m.group(1)), text)
     text = re.sub(r'\{\{icon:([\w-]+)\}\}', lambda m: open(os.path.join(SRC, 'icons', m.group(1) + '.svg')).read().strip(), text)
     left = re.findall(r'\{\{[^}]*\}\}', text)
@@ -245,7 +247,7 @@ def project_page(slug, info):
     facts = ''.join(f'<div><dt class="label">{k}</dt><dd>{v}</dd></div>' for k, v in info['facts'])
     body = f'''<article>
 <header class="p-head">
-<div class="p-meta"><span class="label">{pillar["num"]}/ {e(pillar["name"])}</span><span class="label tag">{info["status"]}</span></div>
+<div class="p-meta"><span class="label">{pillar["num"]}/ {e(pillar["name"])}</span><span class="label tag{' tag--upcoming' if info['status'] == 'Upcoming' else ''}">{info["status"]}</span></div>
 <h1 class="p-title">{info["title"]}</h1>
 <p class="p-lead">{info["lead"]}</p>
 </header>

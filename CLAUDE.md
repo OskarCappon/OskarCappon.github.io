@@ -2,6 +2,12 @@
 
 Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, België). Gebouwd met `build.py` (alleen Python 3, geen packages) en gepubliceerd op GitHub Pages via `.github/workflows/pages.yml`. Zie README.md voor het dagelijkse werk.
 
+## Afspraak: deze repo is de echte versie (sinds 21 december 2026)
+- De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
+- Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
+- Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–14 (21 december 2026).
+
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.
 - Taal van de site: **Engels**.
@@ -29,7 +35,7 @@ Bouwen: `python3 build.py`; bekijken: `python3 -m http.server 8000 --directory _
 Volgorde van projecten (en vorige/volgende) staat in `PILLARS` in build.py.
 
 ## Homepage (index.html)
-Bovenaan: naam, navigatie, hero "Musician. Composer. Sound designer.", portret, en een **Listen**-balk met 3 tracks (links naar SoundCloud/Spotify, geen speler):
+Bovenaan: naam, navigatie ("Work together" opent de Contact-rij), hero "Musician. Composer. Sound designer.", portret, en een **Listen**-balk met 3 tracks: de blauwe knop opent een "Now playing"-rij met de ingebedde speler, de titel linkt naar het platform:
 - Wodiwo · Joko Soko → https://soundcloud.com/wodiwo/joko-soko-mp3
 - NANOCA · Miyako Bushi → https://open.spotify.com/track/6iQam6PWatmpSbmg7fbT22
 - ZLDR · Zwart → https://open.spotify.com/track/3KGvvlV79Vh9dj8QiX2pCP
@@ -40,22 +46,22 @@ Rijen (één tegelijk open, standaard 01 open; `index.html#composition` opent ri
 | 01 | Artist projects | `artist-projects` | – | Wodiwo, NANOCA | Les ami.e.s de la nature, Nektar 7 |
 | 02 | Composition & sound design | `composition` | Niemandsland, Angststeen, Met ons komt alles goed, Fonkel, RUIS | ZLDR | RO.MAN |
 | 03 | Socio-artistic | `socio-artistic` | River Studio, KoorUnie | Wodiwo + Giorgi Jigania | Vibrations |
-| 04 | Contact | `contact` | e-mail oskar.cappon@hotmail.com, Instagram, VI.BE | | |
-Lege categorieën tonen geen kop. Werkwijze/Approach is bewust geschrapt.
+| 04 | Contact | `contact` | portret oskar-contact.jpg, e-mail oskar.cappon@hotmail.com, Instagram, VI.BE | | |
+Geopende rij: negatieve kop (zwart, witte tekst, grotere letters, geïnverteerd icoon), scrolt naar boven bij openen. Upcoming-balken en -data blauw. Lege categorieën tonen geen kop. Werkwijze/Approach is bewust geschrapt.
 
 ## Projectpagina's
 Elk: label (pijler + Past/Ongoing/Upcoming), grote titel, kernzin, rij met Form/My role/With, beeld, About the work, vorige/volgende binnen de pijler.
 Bijzonder:
-- `wodiwo.html`: linksblok als **mengtafel** (5 kanalen: live video, Illegaal session, SoundCloud, VI.BE, Instagram; hover = rood + fader omhoog). Linktree: https://linktr.ee/wodiwo
-- `zldr.html`: luisterknoppen Zwart, Tot het bot, Andere bocht (Spotify).
-- `nanoca.html`: albumhoes Knee-deep into darkness + Spotify-links (album en artiest).
-- `angststeen.html`: YouTube-link 48H Film Project.
+- `wodiwo.html`: **mengtafel** (5 kanalen; hover = rood + fader omhoog). CH 01–03 springen naar de spelers op de pagina (#play-live, #play-session, #play-soundcloud), VI.BE en Instagram extern. Linktree: https://linktr.ee/wodiwo
+- `zldr.html`: Spotify-embeds Zwart, Tot het bot, Andere bocht.
+- `nanoca.html`: albumhoes + Spotify-embeds (album en artiest).
+- `angststeen.html`: YouTube-embed (youtube-nocookie) + link.
 - `ruis.html`: still + affiche.
 - RO.MAN, Vibrations en Nektar 7 hebben bewust geen beeld (grijze vakken verwijderd, december 2026). Een foto toevoegen: zie README.
 
 ## Ontwerp
 - Font: Inter Tight (Google Fonts), 400/500/800.
-- Kleuren: tekst en lijnen #111111, achtergrond #FFFFFF, beeldvakken #ECECEC, rood #E63B2E alleen voor hover/focus.
+- Kleuren: tekst en lijnen #111111, achtergrond #FFFFFF, beeldvakken #ECECEC, koningsblauw #1F2A9C als accent (ster, afspeelknoppen, Upcoming), rood #E63B2E alleen voor hover/focus.
 - Raster met 1px zwarte lijnen, zwarte balken als sectiekop, labels in kleine hoofdletters.
 - Isometrische lijntekeningen als pijler-icoon (inline SVG in de rijkoppen).
 
@@ -68,5 +74,4 @@ Bijzonder:
 
 ## To-do
 1. Ontbrekende inhoud: fotografen (`[PHOTOGRAPHER]`, `[photographers]`).
-2. Eventueel echte audiospelers (SoundCloud/Spotify embed) in de Listen-balk.
-3. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).
+2. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).

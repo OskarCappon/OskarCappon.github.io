@@ -287,3 +287,75 @@ a:hover .play--solid { background: var(--red); border-color: var(--red); color: 
 .notfound { padding: 48px var(--pad) 64px; display: flex; flex-direction: column; gap: 24px; }
 .notfound h1 { font-size: clamp(48px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.04em; }
 .row-h { margin: 0; font: inherit; }
+
+/* ---------- Changes 1–14 (canvas checkpoint, December 2026) ---------- */
+:root { --blue: #1F2A9C; }
+
+/* 4, 13: blue accents. Red stays for hover/focus only. */
+.hero-mark { color: var(--blue); }
+.bar--upcoming { background: var(--blue); }
+.card--upcoming .when { color: var(--blue); }
+.tag--upcoming { background: var(--blue); }
+.play { background: var(--blue); border-color: var(--blue); color: var(--paper); cursor: pointer; padding: 0; font: inherit; }
+.play:hover, .play:focus-visible { background: var(--red); border-color: var(--red); color: var(--paper); }
+.play .i-pause { display: none; }
+.play[aria-pressed="true"] { background: var(--paper); border: 2px solid var(--blue); color: var(--blue); }
+.play[aria-pressed="true"] .i-play { display: none; }
+.play[aria-pressed="true"] .i-pause { display: block; }
+.track.is-playing .wave span { background: var(--blue); }
+
+/* 1, 6: an open row gets a negative head with larger type and more room */
+.row-head { transition: background .3s ease, color .3s ease, padding .3s ease; }
+.row-head .row-num, .row-head .row-title, .row-head .row-desc { transition: font-size .3s ease; }
+.row-head[aria-expanded="true"] { background: var(--ink); color: var(--paper); padding: 20px var(--pad); }
+.row-head[aria-expanded="true"]:hover { color: var(--paper); }
+.row-head[aria-expanded="true"] .row-num { font-size: 18px; }
+.row-head[aria-expanded="true"] .row-title { font-size: 26px; line-height: 1.05; }
+.row-head[aria-expanded="true"] .row-desc { font-size: 16px; }
+.row-icon svg { transition: filter .3s ease; }
+.row-head[aria-expanded="true"] .row-icon svg { filter: invert(1); }
+.row-intro { padding: 32px var(--pad) 40px; font-size: 22px; line-height: 1.3; }
+@media (min-width: 900px) {
+  .row-head[aria-expanded="true"] { padding: 28px 40px; }
+  .row-head[aria-expanded="true"] .row-num { font-size: 20px; }
+  .row-head[aria-expanded="true"] .row-title { font-size: 34px; }
+  .row-head[aria-expanded="true"] .row-desc { font-size: 18px; }
+  .row-intro { padding: 56px 40px 64px; font-size: 28px; }
+  .row-body .bar { padding: 16px 40px; }
+  .row-body .card, .row-body .feature > div { padding: 40px 40px 48px; gap: 18px; }
+  .row-body .card p, .row-body .feature-text p { font-size: 15px; line-height: 1.6; }
+}
+
+/* 8: contact row with a portrait: 4/12 photo, 8/12 text, line between */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; align-items: stretch; }
+.contact-photo { padding: 24px var(--pad); }
+.contact-photo .fig { max-width: 360px; }
+.contact-photo figcaption { font-weight: 400; font-size: 14px; text-transform: none; letter-spacing: 0; }
+.contact-main { border-top: 1px solid var(--ink); padding: 32px var(--pad) 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.pos-35 { object-position: 50% 35%; }
+@media (min-width: 900px) {
+  .contact { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .contact-photo { padding: 56px 40px 64px; }
+  .contact-photo .fig { max-width: none; }
+  .contact-main { border-top: 0; border-left: 1px solid var(--ink); padding: 56px 40px 64px; }
+  .contact-main .contact-links { align-items: flex-start; }
+}
+
+/* 11: inline player under the Listen bar */
+.now-playing { border-top: 1px solid var(--ink); padding: 16px var(--pad) 20px; display: flex; flex-direction: column; gap: 12px; }
+.now-playing[hidden] { display: none; }
+.np-head { display: flex; gap: 16px; align-items: baseline; }
+.np-head .label:first-child { font-weight: 800; color: var(--blue); }
+
+/* 12: embedded players on project pages */
+.embed { display: block; width: 100%; border: 0; }
+.embed--video { aspect-ratio: 16 / 9; height: auto; background: var(--ink); }
+.embed--spotify { border-radius: 12px; }
+.embed-block { border-top: 1px solid var(--ink); padding: var(--pad); display: flex; flex-direction: column; gap: 12px; }
+.embed-block > .label a, .embed-link { text-decoration: none; }
+.players { grid-template-columns: minmax(0, 1fr); }
+.players > div { padding: var(--pad); display: flex; flex-direction: column; gap: 10px; }
+.players .p-name { font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; }
+@media (min-width: 600px) { .players--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .players--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.players .wide { grid-column: 1 / -1; }
