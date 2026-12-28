@@ -59,7 +59,7 @@ Bijzonder:
 - `nanoca.html`: albumhoes + Spotify-embeds (album en artiest).
 - `angststeen.html`: YouTube-embed (youtube-nocookie) + link, blok Awards (48HFP Eindhoven 2024).
 - `ruis.html`: blok Awards (48HFP Brussels 2026).
-- Spelers (YouTube, SoundCloud, Spotify) zijn knoppen `.facade`; de iframe laadt pas na een klik (site.js), zodat scrollen erboven werkt. Zet nooit een `<iframe>` rechtstreeks in een projectpagina.
+- Spelers (YouTube, SoundCloud, Spotify) zijn knoppen `.facade`; de iframe laadt pas na een klik (site.js), zodat scrollen erboven werkt. Spotify start via de iFrame API meteen na die ene klik; er speelt één Spotify-speler tegelijk. Zet nooit een `<iframe>` rechtstreeks in een projectpagina.
 - Blokken Highlights/Awards: rustige stijl (wijziging 24), shortcode `{{star}}` voor het blauwe sterretje.
 - `ruis.html`: still + affiche.
 - RO.MAN, Vibrations en Nektar 7 hebben bewust geen beeld (grijze vakken verwijderd, december 2026). Een foto toevoegen: zie README.
