@@ -410,3 +410,38 @@ article:has(.card-img:hover) h3 a { color: var(--blue); border-color: var(--blue
 .facade:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .facade .cap { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 16px; }
 .facade .plat { font-weight: 500; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; }
+
+/* 29: dropdown per pillar in the menu. site.js adds .is-open (hover, keyboard, first tap). */
+.p-back { text-decoration: none; }
+.nav-item { position: relative; background: var(--paper); display: flex; }
+.site-nav .nav-top { flex: 1; justify-content: space-between; gap: 8px; transition: background .2s ease, color .2s ease; }
+.nav-caret { width: 10px; height: 6px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .25s ease; }
+.nav-item.is-open .nav-top { background: var(--ink); color: var(--paper); }
+.nav-item.is-open .nav-caret { transform: rotate(180deg); }
+.nav-panel { position: absolute; z-index: 20; top: 100%; left: 0; width: calc(200% + 1px); background: var(--paper); border: 1px solid var(--ink); border-width: 1px 0;
+  visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.7,.2,1), visibility 0s linear .25s; }
+.nav-item:nth-child(even) .nav-panel { left: auto; right: 0; }
+.nav-item.is-open .nav-panel { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.site-nav .nav-panel a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; align-content: center; min-height: 44px; padding: 8px var(--pad); border-left: 0; background: var(--paper); font-weight: 400; font-size: 15px; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+.site-nav .nav-panel a + a { border-top: 1px solid #DDDDDD; }
+.nav-num { font-size: 12px; }
+.nav-when { font-weight: 500; font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
+.nav-when--soon { color: var(--blue); }
+.site-nav .nav-panel a.nav-all { display: flex; align-items: center; border-top: 1px solid var(--ink); font-weight: 800; font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
+.site-nav .nav-panel a:hover, .site-nav .nav-panel a:focus-visible { background: var(--ink); color: var(--paper); }
+.nav-panel a:hover .nav-when--soon, .nav-panel a:focus-visible .nav-when--soon { color: inherit; }
+.nav-panel a:focus-visible { outline-offset: -4px; }
+@media (min-width: 900px) {
+  .nav-panel { left: 0; width: 340px; border-width: 1px; }
+  .nav-item:nth-child(even) .nav-panel { left: 0; right: auto; }
+  .nav-item:nth-child(3) .nav-panel { left: auto; right: -1px; }
+  .site-nav .nav-panel a { min-height: 40px; }
+}
+
+/* 30: the short description of an open row sits right, next to the drawing */
+@media (min-width: 900px) {
+  .row-head[aria-expanded="true"] .row-desc { text-align: right; justify-self: end; max-width: 420px; line-height: 1.35; }
+}
+
+/* Only an opening row animates its size; a closing row snaps, so scrolling to the opened row lands exactly on its title. */
+.row-head[aria-expanded="false"], .row-head[aria-expanded="false"] * { transition: none; }

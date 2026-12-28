@@ -8,7 +8,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 - De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
 - Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
 - Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
-- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–28 (28 december 2026). Volgende opdracht begint bij wijziging 29.
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–33 (28 december 2026). Volgende opdracht begint bij wijziging 34.
 
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.
@@ -17,7 +17,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 ## Vaste regels (niet van afwijken)
 - Alleen de naam **Oskar Cappon** op de site. Nooit "vzw Par" of "PAR".
 - Schrijf nooit "met en zonder beperking" / "with and without disabilities" / "musicians with disabilities". Spreek altijd over **inclusieve projecten** ("inclusive project", "inclusive music residency").
-- Placeholders `[PHOTOGRAPHER]` en `[photographers]` blijven staan tot Oskar de namen geeft. Verzin geen namen.
+- Fotocredits staan voorlopig niet op de site (wijziging 31); zet geen placeholders terug. Oskar geeft de namen later. Verzin geen namen.
 - Foto's van deelnemers (River Studio, Les ami.e.s de la nature): toestemming is gegeven (december 2026), ze staan online.
 
 ## Structuur
@@ -51,6 +51,9 @@ Rijen (één tegelijk open, standaard 01 open; `index.html#composition` opent ri
 | 04 | Contact | `contact` | tekst links (7/12), grote briefillustratie rechts op #F4F5FB (5/12); e-mail oskar.cappon@hotmail.com, Instagram, VI.BE | | |
 Geopende rij: negatieve kop (zwart, witte tekst, grotere letters, geïnverteerd icoon), scrolt naar boven bij openen. Upcoming-balken en -data blauw. Lege categorieën tonen geen kop. Werkwijze/Approach is bewust geschrapt.
 
+## Menu (alle pagina's)
+`site_nav()` in build.py maakt het menu met een dropdown per pijler uit `PILLARS` en de projectbestanden (volgorde Past, Ongoing, Upcoming). Een Upcoming-project krijgt zijn datum in het menu via `date:` in het kopblok; houd die gelijk met de datum op de homepagekaart. Muis: hover; touch: eerste tik opent, tweede volgt de link; Escape of tik buiten sluit.
+
 ## Projectpagina's
 Elk: label (pijler + Past/Ongoing/Upcoming), grote titel, kernzin, rij met Form/My role/With, beeld, About the work, vorige/volgende binnen de pijler.
 Bijzonder:
@@ -78,5 +81,5 @@ Bijzonder:
 - Hosting: GitHub Pages via Actions.
 
 ## To-do
-1. Ontbrekende inhoud: fotografen (`[PHOTOGRAPHER]`, `[photographers]`).
+1. Fotocredits, zodra Oskar de namen geeft: hero-portret; Wodiwo live (home + wodiwo); ZLDR (home + zldr); KoorUnie (home + koorunie); Giorgi Jigania (home + wodiwo-giorgi-jigania); les-amies-de-la-nature; footer "Photos: …" (in build.py).
 2. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).

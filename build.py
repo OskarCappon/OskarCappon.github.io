@@ -116,7 +116,6 @@ def layout(*, title, description, body, path, nav, og_image=None):
 <footer class="site-footer">
 <span class="label">© {SITE_NAME}</span>
 <a class="label" href="mailto:{{{{email}}}}">{{{{email}}}}</a>
-<span class="label">Photos: [photographers]</span>
 </footer>
 </div></div>
 <script src="assets/site.js?v={ASSET_VERSION}" defer></script>
@@ -125,15 +124,31 @@ def layout(*, title, description, body, path, nav, og_image=None):
 '''
 
 
-def home_nav(prefix=''):
-    data = '' if prefix else ' data-open="{0}"'
-    links = ''.join(f'<a href="{prefix}#{slug}"{data.format(slug)}>{e(p["name"])}</a>' for slug, p in PILLARS.items())
-    contact = data.format('contact')
-    return f'<nav class="site-nav site-nav--main" aria-label="Main">{links}<a class="strong" href="{prefix}#contact"{contact}>Work together</a></nav>'
+STATUS_ORDER = ('Past', 'Ongoing', 'Upcoming')
 
 
-def back_nav(pillar):
-    return f'<nav class="site-nav" aria-label="Back"><a href="index.html#{pillar}">← {e(PILLARS[pillar]["name"])}</a></nav>'
+def site_nav(prefix=''):
+    """The menu on every page. Each pillar has a dropdown with its projects, in homepage order.
+    prefix is 'index.html' on every page except the homepage itself."""
+    def opens(slug):
+        return '' if prefix else f' data-open="{slug}"'
+
+    items = ''
+    for slug, p in PILLARS.items():
+        projects = [(s, read_project(s)) for s in p['projects']]
+        projects.sort(key=lambda x: STATUS_ORDER.index(x[1]['status']))
+        rows = ''
+        for n, (s, info) in enumerate(projects, 1):
+            soon = ' nav-when--soon' if info['status'] == 'Upcoming' else ''
+            when = info.get('date') or info['status']
+            rows += (f'<a href="{s}.html"><span class="nav-num">{n:02d}/</span><span class="nav-name">{info["title"]}</span>'
+                     f'<span class="nav-when{soon}">{when}</span></a>')
+        items += (f'<div class="nav-item"><a class="nav-top" href="{prefix}#{slug}"{opens(slug)} aria-expanded="false" aria-controls="menu-{slug}">'
+                  f'{e(p["name"])}<svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1"/></svg></a>'
+                  f'<div class="nav-panel" id="menu-{slug}">{rows}'
+                  f'<a class="nav-all" href="{prefix}#{slug}"{opens(slug)}>Open the whole pillar →</a></div></div>')
+    return (f'<nav class="site-nav site-nav--main" aria-label="Main">{items}'
+            f'<a class="strong" href="{prefix}#contact"{opens("contact")}>Work together</a></nav>')
 
 
 # ---------- images: <img> becomes <picture> with AVIF, sizes and lazy loading ----------
@@ -263,7 +278,7 @@ def project_page(slug, info):
     facts = ''.join(f'<div><dt class="label">{k}</dt><dd>{v}</dd></div>' for k, v in info['facts'])
     body = f'''<article>
 <header class="p-head">
-<div class="p-meta"><span class="label">{pillar["num"]}/ {e(pillar["name"])}</span><span class="label tag{' tag--upcoming' if info['status'] == 'Upcoming' else ''}">{info["status"]}</span></div>
+<div class="p-meta"><a class="label p-back" href="index.html#{info["pillar"]}">← {pillar["num"]}/ {e(pillar["name"])}</a><span class="label tag{' tag--upcoming' if info['status'] == 'Upcoming' else ''}">{info["status"]}</span></div>
 <h1 class="p-title">{info["title"]}</h1>
 <p class="p-lead">{info["lead"]}</p>
 </header>
@@ -273,7 +288,7 @@ def project_page(slug, info):
 {pager}'''
     page = layout(title=f'{plain(info["title"])} · {SITE_NAME}',
                   description=info.get('description') or plain(info['lead']),
-                  body=pictures(body), path=f'{slug}.html', nav=back_nav(info['pillar']),
+                  body=pictures(body), path=f'{slug}.html', nav=site_nav(prefix='index.html'),
                   og_image=info.get('image') or first_image(info['body']))
     return shortcodes(page)
 
@@ -295,7 +310,7 @@ def main():
     write('index.html', shortcodes(layout(
         title=f'{SITE_NAME} · Musician, composer, sound designer',
         description='Oskar Cappon: musician, composer and sound designer. Artist projects, composition and sound design, and inclusive socio-artistic projects.',
-        body=pictures(home), path='', nav=home_nav(), og_image='oskar-cappon.jpg')))
+        body=pictures(home), path='', nav=site_nav(), og_image='oskar-cappon.jpg')))
     pages.append('')
 
     all_slugs = [s for p in PILLARS.values() for s in p['projects']]
@@ -313,7 +328,7 @@ def main():
         title=f'Page not found · {SITE_NAME}', description='This page does not exist.',
         body='<section class="notfound"><span class="label">404</span><h1>This page does not exist.</h1>'
              '<p><a href="index.html">← Back to the homepage</a></p></section>',
-        path='404.html', nav=home_nav(prefix='index.html'))))
+        path='404.html', nav=site_nav(prefix='index.html'))))
     write('.nojekyll', '')
 
     if SITE_URL:

@@ -8,9 +8,10 @@
   function scrollToRow(slug, smooth) {
     var el = document.getElementById(slug);
     if (!el) return;
-    // Wait a moment so the previous row has closed and the layout has settled.
+    // Wait a moment so the previous row has closed. It closes without animation (site.css), so nothing
+    // above this row still moves during the scroll.
     setTimeout(function () {
-      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
     }, 60);
   }
 
@@ -50,6 +51,8 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  // The browser restores or jumps on its own while loading; settle on the right row afterwards.
+  window.addEventListener('load', function () { if (window.scrollY < 10) fromHash(); });
 })();
 
 // Spotify's plain embed never autoplays. Its iFrame API can: load it once, on the first click.
@@ -196,3 +199,47 @@ document.querySelectorAll('.facade').forEach(function (btn) {
     if (m) spotify(m); else plain(btn);
   });
 });
+
+// Menu: a dropdown per pillar. Mouse: hover opens. Keyboard: focus opens, Escape closes.
+// Touch: the first tap opens, the second follows the link; a tap outside closes.
+(function () {
+  var items = document.querySelectorAll('.nav-item');
+  if (!items.length) return;
+
+  function show(item) {
+    items.forEach(function (i) {
+      i.classList.toggle('is-open', i === item);
+      i.querySelector('.nav-top').setAttribute('aria-expanded', i === item ? 'true' : 'false');
+    });
+  }
+
+  items.forEach(function (item) {
+    var top = item.querySelector('.nav-top');
+    var firstTap = false;
+    item.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(item); });
+    item.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(null); });
+    item.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) show(item); });
+    item.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) show(null);
+    });
+    top.addEventListener('pointerdown', function (e) {
+      firstTap = e.pointerType !== 'mouse' && !item.classList.contains('is-open');
+    });
+    // Capture, so a first tap never reaches the handler that opens a homepage row.
+    item.addEventListener('click', function (e) {
+      if (firstTap && top.contains(e.target)) {
+        firstTap = false;
+        e.preventDefault();
+        e.stopPropagation();
+        show(item);
+      } else {
+        show(null);
+      }
+    }, true);
+  });
+
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.nav-item')) show(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
+  // Coming back with the browser's Back button: start with a closed menu.
+  window.addEventListener('pageshow', function () { show(null); });
+})();
