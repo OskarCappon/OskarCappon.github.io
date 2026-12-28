@@ -391,3 +391,22 @@ a:hover .play--solid { background: var(--red); border-color: var(--red); color: 
 /* Section head row (Wodiwo: Watch & listen) */
 .section-head { border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px var(--pad) 0; }
 .media--flush { border-top: 0; }
+
+/* 27: card images link to the project page */
+.card-img { display: block; position: relative; overflow: hidden; background: var(--blue); }
+.card-img img { display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease, opacity .4s ease; }
+.card-img::after { content: "\2192"; position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #FFFFFF; font: 400 22px/48px "Inter Tight", Arial, sans-serif; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.card-img:hover img { transform: scale(1.04); filter: grayscale(1) contrast(1.05); opacity: .85; }
+.card-img:hover::after { opacity: 1; transform: translateY(0); }
+article:has(.card-img:hover) h3 a { color: var(--blue); border-color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .card-img img, .card-img::after { transition: none; } }
+
+/* 28: players load after a click; until then a button in the same place, so the page scrolls normally */
+.facade { display: block; width: 100%; position: relative; overflow: hidden; border: 0; padding: 0; cursor: pointer; color: #FFFFFF; text-align: left; background: var(--ink) center/cover no-repeat; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
+.facade::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0) 40%, rgba(17,17,17,.75)); }
+.facade .pb { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.facade .pb svg { width: 22px; height: 22px; fill: #FFFFFF; }
+.facade:hover .pb, .facade:focus-visible .pb { transform: scale(1.12); }
+.facade:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.facade .cap { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 16px; }
+.facade .plat { font-weight: 500; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; }

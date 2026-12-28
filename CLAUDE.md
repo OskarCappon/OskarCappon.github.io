@@ -8,7 +8,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 - De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
 - Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
 - Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
-- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–26 (21 december 2026). Volgende opdracht begint bij wijziging 27.
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–28 (28 december 2026). Volgende opdracht begint bij wijziging 29.
 
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.
@@ -59,6 +59,7 @@ Bijzonder:
 - `nanoca.html`: albumhoes + Spotify-embeds (album en artiest).
 - `angststeen.html`: YouTube-embed (youtube-nocookie) + link, blok Awards (48HFP Eindhoven 2024).
 - `ruis.html`: blok Awards (48HFP Brussels 2026).
+- Spelers (YouTube, SoundCloud, Spotify) zijn knoppen `.facade`; de iframe laadt pas na een klik (site.js), zodat scrollen erboven werkt. Zet nooit een `<iframe>` rechtstreeks in een projectpagina.
 - Blokken Highlights/Awards: rustige stijl (wijziging 24), shortcode `{{star}}` voor het blauwe sterretje.
 - `ruis.html`: still + affiche.
 - RO.MAN, Vibrations en Nektar 7 hebben bewust geen beeld (grijze vakken verwijderd, december 2026). Een foto toevoegen: zie README.

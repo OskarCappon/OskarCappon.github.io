@@ -135,3 +135,20 @@
     });
   });
 })();
+
+// Project pages: a player (iframe) only loads after a click on its button.
+// An iframe catches the mouse wheel; until the click the page scrolls normally over it.
+document.querySelectorAll('.facade').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.title = btn.dataset.title;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.className = btn.classList.contains('embed--spotify') ? 'embed embed--spotify' : 'embed';
+    f.style.cssText = btn.getAttribute('style') + ';width:100%;border:0;display:block;background:#111111';
+    f.src = btn.dataset.src;
+    btn.replaceWith(f);
+    f.focus();
+  });
+});
