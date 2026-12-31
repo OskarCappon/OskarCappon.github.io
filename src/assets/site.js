@@ -45,6 +45,15 @@
     });
   });
 
+  document.querySelectorAll('[data-home]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(null, false);
+      history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
   function fromHash() {
     var hash = location.hash.replace('#', '');
     if (hash && document.getElementById('row-' + hash)) setOpen(hash, 'auto');

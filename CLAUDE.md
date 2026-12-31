@@ -8,7 +8,7 @@ Statische portfoliosite van Oskar Cappon (muzikant, componist, sound designer, B
 - De website in deze repo (Claude Code) is de bron van waarheid. Het design canvas "Oskar Cappon portfolio: Blauwdruk" is alleen een schetsplek voor nieuwe ideeën.
 - Wijzigingen gaan altijd van het canvas naar deze repo, nooit terug. Oskar levert ze aan als genummerde wijzigingslijst (checkpoint-bestand) met eventueel een zip met nieuwe beelden.
 - Overschrijf deze site nooit met een nieuwe canvas-export of met convert.py. Wat al in de repo staat (bv. teksten, links, toestemmingen) wint als een wijziging uit het canvas ermee botst; meld zo'n botsing aan Oskar.
-- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–33 (28 december 2026). Volgende opdracht begint bij wijziging 34.
+- Toegepaste wijzigingen: checkpoint 1 + wijzigingen 1–36 (31 december 2026). Volgende opdracht begint bij wijziging 37.
 
 ## Doel en publiek
 - De site moet overtuigen: **regisseurs en makers** die muziek of sound design bestellen, en **organisaties** die inclusieve, sociaal-artistieke projecten opzetten.
@@ -52,7 +52,7 @@ Rijen (één tegelijk open, standaard 01 open; `index.html#composition` opent ri
 Geopende rij: negatieve kop (zwart, witte tekst, grotere letters, geïnverteerd icoon), scrolt naar boven bij openen. Upcoming-balken en -data blauw. Lege categorieën tonen geen kop. Werkwijze/Approach is bewust geschrapt.
 
 ## Menu (alle pagina's)
-`site_nav()` in build.py maakt het menu met een dropdown per pijler uit `PILLARS` en de projectbestanden (volgorde Past, Ongoing, Upcoming). Een Upcoming-project krijgt zijn datum in het menu via `date:` in het kopblok; houd die gelijk met de datum op de homepagekaart. Muis: hover; touch: eerste tik opent, tweede volgt de link; Escape of tik buiten sluit.
+`site_nav()` in build.py maakt het menu met een dropdown per pijler uit `PILLARS` en de projectbestanden (volgorde Past, Ongoing, Upcoming). Een Upcoming-project krijgt zijn datum in het menu via `date:` in het kopblok; houd die gelijk met de datum op de homepagekaart. Muis: hover; touch: eerste tik opent, tweede volgt de link; Escape of tik buiten sluit. Links naast de naam staat Home; op de homepage klapt die alle rijen dicht en scrolt naar boven (`data-home` in site.js).
 
 ## Projectpagina's
 Elk: label (pijler + Past/Ongoing/Upcoming), grote titel, kernzin, rij met Form/My role/With, beeld, About the work, vorige/volgende binnen de pijler.
@@ -62,6 +62,7 @@ Bijzonder:
 - `nanoca.html`: albumhoes + Spotify-embeds (album en artiest).
 - `angststeen.html`: YouTube-embed (youtube-nocookie) + link, blok Awards (48HFP Eindhoven 2024).
 - `ruis.html`: blok Awards (48HFP Brussels 2026).
+- `wodiwo-giorgi-jigania.html`: grote foto + rij van drie (`.wg-photos`), blok Watch met YouTube-video C2_BNcBMb28.
 - Spelers (YouTube, SoundCloud, Spotify) zijn knoppen `.facade`; de iframe laadt pas na een klik (site.js), zodat scrollen erboven werkt. Spotify start via de iFrame API meteen na die ene klik; er speelt één Spotify-speler tegelijk. Zet nooit een `<iframe>` rechtstreeks in een projectpagina.
 - Blokken Highlights/Awards: rustige stijl (wijziging 24), shortcode `{{star}}` voor het blauwe sterretje.
 - `ruis.html`: still + affiche.
@@ -81,5 +82,5 @@ Bijzonder:
 - Hosting: GitHub Pages via Actions.
 
 ## To-do
-1. Fotocredits, zodra Oskar de namen geeft: hero-portret; Wodiwo live (home + wodiwo); ZLDR (home + zldr); KoorUnie (home + koorunie); Giorgi Jigania (home + wodiwo-giorgi-jigania); les-amies-de-la-nature; footer "Photos: …" (in build.py).
+1. Fotocredits, zodra Oskar de namen geeft: hero-portret; Wodiwo live (home + wodiwo); ZLDR (home + zldr); KoorUnie (home + koorunie); Giorgi Jigania (home + wodiwo-giorgi-jigania, daar ook drie extra foto's: alternative teKen, trio © Barreteau/Lapasin); les-amies-de-la-nature; footer "Photos: …" (in build.py).
 2. Eigen domein koppelen (Settings → Pages → Custom domain) en een apple-touch-icon (PNG).

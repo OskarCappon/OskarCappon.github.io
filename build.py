@@ -90,6 +90,8 @@ def layout(*, title, description, body, path, nav, og_image=None):
     if og_image and SITE_URL:
         meta.append(f'<meta property="og:image" content="{SITE_URL}/assets/img/{og_image}">')
     meta = '\n'.join(meta)
+    # On the homepage itself, Home closes every row and scrolls up (site.js).
+    home_link = '<a class="nav-home" href="#top" data-home>Home</a>' if path == '' else '<a class="nav-home" href="index.html">Home</a>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -107,7 +109,7 @@ def layout(*, title, description, body, path, nav, og_image=None):
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame-wrap"><div class="frame">
 <header class="site-header">
-<a class="logo" href="index.html">{SITE_NAME}</a>
+<div class="brand"><a class="logo" href="index.html">{SITE_NAME}</a>{home_link}</div>
 {nav}
 </header>
 <main id="main">
